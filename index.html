@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pudi Vijayakrishna | AI Engineer & Data Scientist</title>
+    <meta name="description" content="Portfolio of Pudi Vijayakrishna, an AI Engineer & Data Scientist specializing in machine learning, NLP, and data analytics.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+</head>
+<body class="bg-black text-white antialiased selection-cyan">
+
+    <!-- Background Effects -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
+        <div class="glow-blob blob-1"></div>
+        <div class="glow-blob blob-2"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gray-900/80 border border-gray-800 backdrop-blur-sm group-hover:border-cyan/50 transition-colors duration-500 shadow-lg">
+                    <div class="absolute inset-0 bg-gradient-to-br from-cyan/10 to-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl"></div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-cyan transform group-hover:scale-110 transition-transform duration-500">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 12C8 14.2091 9.79086 16 12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 8V2M12 22V16M2 12H8M16 12H22M4.92999 4.92999L9.16999 9.16999M14.83 14.83L19.07 19.07M4.92999 19.07L9.16999 14.83M14.83 9.16999L19.07 4.92999" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-space font-bold tracking-tighter text-white">Vijay<span class="text-cyan">.ai</span></span>
+                </div>
+            </a>
+            
+            <nav class="hidden md:flex gap-8">
+                    <a href="#about" class="text-base font-space font-medium text-gray-300 hover:text-white transition-colors duration-300">About</a>
+                    <a href="#skills" class="text-base font-space font-medium text-gray-300 hover:text-white transition-colors duration-300">Skills</a>
+                    <a href="#projects" class="text-base font-space font-medium text-gray-300 hover:text-white transition-colors duration-300">Projects</a>
+                    <a href="#experience" class="text-base font-space font-medium text-gray-300 hover:text-white transition-colors duration-300">Experience</a>
+                    <a href="#contact" class="text-base font-space font-medium text-gray-300 hover:text-white transition-colors duration-300">Contact</a>
+                </nav>
+
+            <a href="#contact" class="hidden md:inline-block btn-primary text-sm">Let's Talk</a>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white" id="mobile-menu-btn">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home" class="min-h-screen flex items-center justify-center relative pt-20">
+            <div class="container mx-auto px-6 relative z-10 flex flex-col items-center text-center">
+                <div class="availability-badge mb-6 opacity-0 translate-y-4" id="hero-badge">
+                    <span class="status-dot"></span> Available for Opportunities
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-space font-bold leading-tight mb-6 tracking-tight hero-title">
+                    Transforming Data <br> into <span class="gradient-text">Intelligent Systems</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-400 font-inter max-w-2xl mb-10 hero-subtitle opacity-0 translate-y-4">
+                    AI Engineer & Data Scientist building scalable, insight-driven models. Specializing in predictive analytics, NLP, and data visualization.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 hero-cta opacity-0 translate-y-4">
+                    <a href="#projects" class="btn-primary">Explore Work</a>
+                    <a href="resume.pdf" class="btn-secondary" target="_blank" download>Download Resume</a>
+                </div>
+
+                <!-- Floating Data Elements -->
+                <div class="floating-elements absolute inset-0 pointer-events-none">
+                    <div class="float-item ai-chip">AI</div>
+                    <div class="float-item data-chart"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10m-6 10V4M6 20v-6"/></svg></div>
+                    <div class="float-item python-logo">Py</div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-32 relative">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="about-text-reveal">
+                        <h2 class="section-title mb-6">01. <span class="gradient-text">About Me</span></h2>
+                        <h3 class="text-3xl font-space font-medium mb-6">Bridging the gap between raw data and strategic decisions.</h3>
+                        <p class="text-gray-400 font-inter leading-relaxed mb-6">
+                            I am a Data Science Master's student at SRM University AP with a solid foundation in AI and Machine Learning. My passion lies in discovering hidden patterns within complex datasets and engineering predictive models that deliver real-world business value.
+                        </p>
+                        <p class="text-gray-400 font-inter leading-relaxed mb-8">
+                            From NLP-based applications to healthcare analytics, I focus on writing clean, scalable code and producing visualizations that tell a compelling story.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="stat-card glass-card">
+                                <h4 class="text-4xl font-space font-bold text-cyan mb-2">8.62</h4>
+                                <p class="text-sm text-gray-400">B.Tech CGPA</p>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <h4 class="text-4xl font-space font-bold text-purple mb-2">2027</h4>
+                                <p class="text-sm text-gray-400">M.Tech Expected</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-visual relative">
+                        <div class="relative z-20 mb-8 max-w-sm mx-auto group">
+                            <div class="absolute inset-0 bg-cyan/20 blur-2xl rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <img src="https://images.spr.so/cdn-cgi/imagedelivery/j42No7y-dcokJuNgXeA0ig/474ed97e-a14e-4f39-9829-a8151c03c8ad/VIJAY-1/w=1920,quality=90,fit=scale-down" alt="Pudi Vijayakrishna" class="w-full rounded-2xl relative z-10 border border-gray-800 group-hover:border-cyan/50 transition-colors duration-500 grayscale group-hover:grayscale-0" />
+                        </div>
+                        <div class="glass-card p-8 relative z-10 about-img-wrapper">
+                            <div class="education-timeline relative pl-6 border-l border-gray-800">
+                                <div class="timeline-item mb-8 relative">
+                                    <div class="timeline-dot"></div>
+                                    <h4 class="text-lg font-space font-bold text-white">M.Tech in Data Science</h4>
+                                    <p class="text-cyan text-sm mb-2">SRM University AP (Expected 2027)</p>
+                                    <p class="text-gray-400 text-sm">Specializing in advanced analytics, deep learning, and big data systems.</p>
+                                </div>
+                                <div class="timeline-item relative">
+                                    <div class="timeline-dot"></div>
+                                    <h4 class="text-lg font-space font-bold text-white">B.Tech in AI & ML</h4>
+                                    <p class="text-cyan text-sm mb-2">Usha Rama College (2021-2025)</p>
+                                    <p class="text-gray-400 text-sm">Core ML algorithms, data structures, and intelligent system design.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-full h-full border border-gray-800 rounded-2xl z-0"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="py-32 relative bg-charcoal">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20 section-header">
+                    <h2 class="section-title justify-center mb-4">02. <span class="gradient-text">Expertise</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">A comprehensive toolkit for data-driven engineering and intelligent applications.</p>
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Category 1 -->
+                    <div class="glass-card p-0 overflow-hidden border border-gray-800">
+                        <div class="grid md:grid-cols-12 items-stretch">
+                            <div class="md:col-span-4 bg-gray-900/80 p-8 border-b md:border-b-0 md:border-r border-gray-800 flex flex-col justify-center">
+                                <h3 class="text-xl font-space font-bold text-white mb-2">Machine Learning & AI</h3>
+                                <p class="text-gray-500 text-sm">Building predictive models and intelligent systems</p>
+                            </div>
+                            <div class="md:col-span-8 p-8 flex flex-wrap content-center gap-4 bg-black/40">
+                                <div class="flex flex-col text-center min-w-[100px] gap-2">
+                                    <span class="text-cyan text-sm font-space font-bold tracking-widest uppercase">Deep Learning</span>
+                                    <span class="text-gray-300">TensorFlow, PyTorch</span>
+                                </div>
+                                <div class="w-px h-12 bg-gray-800 hidden md:block mx-4"></div>
+                                <div class="flex flex-col text-center min-w-[100px] gap-2">
+                                    <span class="text-cyan text-sm font-space font-bold tracking-widest uppercase">Algorithms</span>
+                                    <span class="text-gray-300">XGBoost, Random Forest</span>
+                                </div>
+                                <div class="w-px h-12 bg-gray-800 hidden md:block mx-4"></div>
+                                <div class="flex flex-col text-center min-w-[100px] gap-2">
+                                    <span class="text-cyan text-sm font-space font-bold tracking-widest uppercase">Domains</span>
+                                    <span class="text-gray-300">NLP, Computer Vision</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="glass-card p-0 overflow-hidden border border-gray-800">
+                        <div class="grid md:grid-cols-12 items-stretch">
+                            <div class="md:col-span-4 bg-gray-900/80 p-8 border-b md:border-b-0 md:border-r border-gray-800 flex flex-col justify-center">
+                                <h3 class="text-xl font-space font-bold text-white mb-2">Data Analytics</h3>
+                                <p class="text-gray-500 text-sm">Extracting insights and visualizing complex data</p>
+                            </div>
+                            <div class="md:col-span-8 p-8 flex flex-wrap content-center gap-4 bg-black/40">
+                                <div class="flex flex-col text-center min-w-[100px] gap-2">
+                                    <span class="text-purple text-sm font-space font-bold tracking-widest uppercase">Processing</span>
+                                    <span class="text-gray-300">Pandas, NumPy, SQL</span>
+                                </div>
+                                <div class="w-px h-12 bg-gray-800 hidden md:block mx-4"></div>
+                                <div class="flex flex-col text-center min-w-[100px] gap-2">
+                                    <span class="text-purple text-sm font-space font-bold tracking-widest uppercase">Visualization</span>
+                                    <span class="text-gray-300">Matplotlib, Seaborn</span>
+                                </div>
+                                <div class="w-px h-12 bg-gray-800 hidden md:block mx-4"></div>
+                                <div class="flex flex-col text-center min-w-[100px] gap-2">
+                                    <span class="text-purple text-sm font-space font-bold tracking-widest uppercase">BI Tools</span>
+                                    <span class="text-gray-300">PowerBI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="glass-card p-0 overflow-hidden border border-gray-800">
+                        <div class="grid md:grid-cols-12 items-stretch">
+                            <div class="md:col-span-4 bg-gray-900/80 p-8 border-b md:border-b-0 md:border-r border-gray-800 flex flex-col justify-center">
+                                <h3 class="text-xl font-space font-bold text-white mb-2">Software Development</h3>
+                                <p class="text-gray-500 text-sm">Engineering robust applications and pipelines</p>
+                            </div>
+                            <div class="md:col-span-8 p-8 flex flex-wrap content-center gap-4 bg-black/40">
+                                <div class="flex flex-col text-center min-w-[100px] gap-2">
+                                    <span class="text-blue-400 text-sm font-space font-bold tracking-widest uppercase">Languages</span>
+                                    <span class="text-gray-300">Python, Java</span>
+                                </div>
+                                <div class="w-px h-12 bg-gray-800 hidden md:block mx-4"></div>
+                                <div class="flex flex-col text-center min-w-[100px] gap-2">
+                                    <span class="text-blue-400 text-sm font-space font-bold tracking-widest uppercase">Frameworks</span>
+                                    <span class="text-gray-300">Streamlit, FastAPI</span>
+                                </div>
+                                <div class="w-px h-12 bg-gray-800 hidden md:block mx-4"></div>
+                                <div class="flex flex-col text-center min-w-[100px] gap-2">
+                                    <span class="text-blue-400 text-sm font-space font-bold tracking-widest uppercase">DevOps</span>
+                                    <span class="text-gray-300">Git, Vercel</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="py-32 relative">
+            <div class="container mx-auto px-6">
+                <div class="mb-20 section-header">
+                    <h2 class="section-title mb-4">03. <span class="gradient-text">Featured Work</span></h2>
+                    <p class="text-gray-400 max-w-2xl">Production-ready models and interactive dashboards demonstrating real-world problem solving.</p>
+                </div>
+
+                <div class="project-list space-y-32">
+                    
+                    <!-- Project 1 -->
+                    <div class="project-item max-w-4xl mx-auto">
+                        <div class="project-info glass-card p-8 lg:p-12 border-t border-cyan/30 relative overflow-hidden group hover:border-cyan/50 transition-colors duration-500">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-cyan/10 rounded-full blur-3xl group-hover:bg-cyan/20 transition-colors duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="text-cyan text-sm font-space font-bold tracking-widest uppercase mb-2">Predictive Analytics</div>
+                                <h3 class="text-3xl md:text-4xl font-space font-bold mb-6">Colon Cancer Stay Classification</h3>
+                                <div class="mb-8">
+                                    <p class="text-gray-300 font-inter leading-relaxed text-lg">
+                                        Analyzed hospitalization data of 621 colorectal cancer patients to predict length of stay. Addressed data imbalance and performed feature engineering using Label and One-Hot Encoding. Achieved high precision (0.76) using XGBClassifier.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-8">
+                                    <span class="tech-pill text-sm">Python</span>
+                                    <span class="tech-pill text-sm">XGBoost</span>
+                                    <span class="tech-pill text-sm">Healthcare AI</span>
+                                </div>
+                                <div class="flex gap-4">
+                                    <a href="https://github.com/pudivijayakrishna/Colon-Cancer-Classification" target="_blank" class="btn-primary py-3 px-8">GitHub Repository</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-item grid lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-5 project-info lg:order-1 order-2">
+                            <div class="text-purple text-sm font-space font-bold tracking-widest uppercase mb-2">Natural Language Processing</div>
+                            <h3 class="text-3xl font-space font-bold mb-4">SMS Spam Detector</h3>
+                            <div class="glass-card p-6 mb-6">
+                                <p class="text-gray-300 font-inter text-sm leading-relaxed">
+                                    Developed an NLP-based machine learning model to classify SMS messages as spam or ham. Deployed the model as a highly interactive web application using Streamlit and Vercel for real-time user interaction and instant text classification.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-8">
+                                <span class="tech-pill text-xs">NLP</span>
+                                <span class="tech-pill text-xs">Streamlit</span>
+                                <span class="tech-pill text-xs">Vercel</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="https://sms-spam-detector-sand.vercel.app/" target="_blank" class="btn-primary py-2 px-6">Live Demo</a>
+                                <a href="https://github.com/pudivijayakrishna/sms-spam-detector" target="_blank" class="btn-secondary py-2 px-6">GitHub</a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 project-image group relative lg:order-2 order-1">
+                            <div class="absolute inset-0 bg-purple/20 blur-3xl rounded-full opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
+                            <div class="glass-card aspect-video p-2 relative z-10 overflow-hidden border border-gray-800 group-hover:border-purple/50 transition-colors duration-500">
+                                <div class="w-full h-full bg-gray-900 rounded-lg flex items-center justify-center relative overflow-hidden">
+                                     <img src="https://image.thum.io/get/width/1200/crop/800/https://sms-spam-detector-sand.vercel.app/" alt="SMS Spam Detector AI" class="w-full h-full object-cover rounded shadow-2xl transition-transform duration-700 group-hover:scale-105">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-item max-w-4xl mx-auto">
+                        <div class="project-info glass-card p-8 lg:p-12 border-t border-blue-500/30 relative overflow-hidden group hover:border-blue-500/50 transition-colors duration-500">
+                            <div class="absolute bottom-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-colors duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="text-blue-400 text-sm font-space font-bold tracking-widest uppercase mb-2">Data Visualization</div>
+                                <h3 class="text-3xl md:text-4xl font-space font-bold mb-6">DS Plot Analyzer</h3>
+                                <div class="mb-8">
+                                    <p class="text-gray-300 font-inter leading-relaxed text-lg">
+                                        Created an interactive tool for automated data visualization and exploratory data analysis (EDA). Allows users to seamlessly upload datasets and generate instant actionable insights via dynamic, responsive plots.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-8">
+                                    <span class="tech-pill text-sm">Python</span>
+                                    <span class="tech-pill text-sm">Matplotlib</span>
+                                    <span class="tech-pill text-sm">EDA</span>
+                                </div>
+                                <div class="flex gap-4">
+                                    <a href="https://github.com/pudivijayakrishna/ds_plot_analyzer" target="_blank" class="btn-primary py-3 px-8">GitHub Repository</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE / JOB SIMULATION SECTION -->
+        <section id="experience" class="py-32 relative bg-charcoal">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-16 section-header">
+                    <h2 class="section-title justify-center mb-4">04. <span class="gradient-text">Experience</span></h2>
+                    <p class="text-gray-400">Professional job simulations and enterprise problem solving.</p>
+                </div>
+
+                <div class="experience-card glass-card relative overflow-hidden group border border-gray-800">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan to-purple"></div>
+                    <div class="absolute -right-20 -top-20 w-64 h-64 bg-cyan/5 rounded-full blur-3xl group-hover:bg-cyan/20 transition-colors duration-700"></div>
+                    
+                    <div class="p-8 md:p-12">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10">
+                            <div class="flex items-center gap-6">
+                                <div class="w-16 h-16 rounded-xl bg-gray-900 border border-gray-700 flex items-center justify-center text-2xl font-bold font-space text-white shadow-xl">
+                                    BCG
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-space font-bold text-white mb-1">Data Science Simulation</h3>
+                                    <p class="text-cyan font-medium text-sm tracking-widest uppercase">Forage Virtual Experience</p>
+                                </div>
+                            </div>
+                            <div class="mt-6 md:mt-0 text-gray-500 font-inter text-sm bg-gray-900/80 px-5 py-2 rounded-full border border-gray-800 flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></div> September 2024
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-8 mb-10 relative z-10">
+                            <div class="bg-black/40 border border-gray-800 rounded-lg p-5 group-hover:border-gray-700 transition-colors">
+                                <p class="text-gray-500 text-xs uppercase tracking-widest mb-1">Model Built</p>
+                                <p class="text-white font-space font-bold text-lg">Random Forest</p>
+                            </div>
+                            <div class="bg-black/40 border border-gray-800 rounded-lg p-5 border-b-2 border-b-cyan group-hover:border-gray-700 transition-colors">
+                                <p class="text-gray-500 text-xs uppercase tracking-widest mb-1">Accuracy</p>
+                                <p class="text-cyan font-space font-bold text-lg">85.0%</p>
+                            </div>
+                            <div class="bg-black/40 border border-gray-800 rounded-lg p-5 group-hover:border-gray-700 transition-colors">
+                                <p class="text-gray-500 text-xs uppercase tracking-widest mb-1">Core Focus</p>
+                                <p class="text-white font-space font-bold text-lg">Customer Churn</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4 text-gray-400 font-inter leading-relaxed relative z-10">
+                            <p class="flex items-start">
+                                <span class="text-cyan mr-4 mt-1 opacity-70">▹</span>
+                                <span>Conducted comprehensive customer churn analysis for XYZ Analytics, turning raw data into strategic business insights.</span>
+                            </p>
+                            <p class="flex items-start">
+                                <span class="text-cyan mr-4 mt-1 opacity-70">▹</span>
+                                <span>Engineered features and optimized hyper-parameters for a robust Random Forest classifier, securing an impressive 85% predictive accuracy.</span>
+                            </p>
+                            <p class="flex items-start">
+                                <span class="text-cyan mr-4 mt-1 opacity-70">▹</span>
+                                <span>Leveraged Pandas and NumPy to uncover critical market trends, translating them into a high-level executive summary for the Associate Director.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-32 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[400px] bg-cyan/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="container mx-auto px-6 text-center relative z-10">
+                <p class="text-cyan font-space font-bold tracking-widest uppercase mb-4">05. What's Next?</p>
+                <h2 class="text-5xl md:text-7xl font-space font-bold mb-8">Get In Touch</h2>
+                <p class="text-gray-400 font-inter max-w-xl mx-auto mb-12 text-lg">
+                    Whether you have an opportunity, a question, or just want to say hi, my inbox is always open. Let's build intelligent systems for tomorrow.
+                </p>
+                
+                <a href="mailto:pvijayakrishna41@gmail.com" class="btn-primary text-lg px-8 py-4 inline-flex items-center gap-3 magnetic-btn">
+                    Say Hello
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </a>
+                
+                <div class="flex justify-center gap-8 mt-20">
+                    <a href="https://www.linkedin.com/in/vijayakrishna-pudi-49560322a/" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <span class="sr-only">LinkedIn</span>
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="https://github.com/pudivijayakrishna" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <span class="sr-only">GitHub</span>
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-20 text-gray-600 text-sm font-inter">
+                <p>Designed & Built by Pudi Vijayakrishna &copy; 2026</p>
+            </div>
+        </section>
+    </main>
+    
+    <script src="app.js"></script>
+</body>
+</html>
